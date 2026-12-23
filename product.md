@@ -20,8 +20,6 @@ A personal day planner that lives inside your AI assistant. It holds everything 
 - **Add:** create a task, event, or protected time by hand.
 - **From other chats:** the add-to-dayflow skill previews a task and, after a yes, puts it in Unscheduled.
 
-![Brain dump turning notes into task cards](screenshots/03-brain-dump.png)
-
 ### Unscheduled
 Tasks without a day or time. Search, filter, and sort them. **Find a time** suggests up to three open times that respect the due date. Nothing is placed until you choose one.
 
@@ -35,20 +33,14 @@ Tasks without a day or time. Search, filter, and sort them. **Find a time** sugg
 ### Assistant
 Chat that can add, move, schedule, unschedule, or protect time. Each suggestion waits in Changes, where you can edit its time, apply, or discard it, and undo.
 
-![The assistant's suggested changes waiting for approval](screenshots/04-suggested-changes.png)
-
 ### Rules and protected time
 A rule with hours holds that time on the calendar. A rule without hours guides planning. One-off requests protect specific dates instead of becoming rules.
-
-![Rules written in plain language](screenshots/07-rules.png)
 
 ### Google Calendar
 Shows events from the calendars you choose. All-day events don't block time. When a meeting overlaps your plan in the next week, you can ignore it, move your block, or ask the assistant.
 
 ### Wrap-up and review
 Mark each of today's blocks, with optional actual minutes and summary. Review shows planned against done, what moved, ideas for next week, trends, and approximate AI usage.
-
-![The weekly review](screenshots/05-review.png)
 
 ### Phone
 One day at a time with bottom tabs. Tap a block, then tap a free spot to move it.
@@ -79,3 +71,21 @@ Calendars and refresh interval, wrap-up time, day length, AI model per task, bac
 
 ## Ideas for later
 Add blocks to Google Calendar, a phone widget, better recovery of deleted items, long-term archiving, and notes shown on calendar blocks.
+
+## Appendix: screens
+
+**Brain dump turning notes into task cards**
+
+![Brain dump turning notes into task cards](screenshots/03-brain-dump.png)
+
+**The assistant's suggested changes waiting for approval**
+
+![The assistant's suggested changes waiting for approval](screenshots/04-suggested-changes.png)
+
+**Rules written in plain language**
+
+![Rules written in plain language](screenshots/07-rules.png)
+
+**The weekly review**
+
+![The weekly review](screenshots/05-review.png)

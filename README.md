@@ -20,7 +20,7 @@ Some of what's on my mind arrives as clear tasks in email or Slack, much of it d
 - **Chose on trade-offs:** privacy, permissions, cost, and speed of changes led me to a Claude artifact.
 - **Tested, then lived with it:** ran tests with Claude Code, planned real days, and fixed what got in my way.
 
-**[The full story](HOW-I-BUILT.md):** options compared, design decisions, and lessons.
+**[The full story](how-i-built.md):** options compared, design decisions, and lessons.
 
 ## How it works
 
@@ -43,17 +43,17 @@ Some of what's on my mind arrives as clear tasks in email or Slack, much of it d
 
 ## Get started
 
-**[Set it up in Claude](SETUP.md):** attach one file and paste one prompt. You get your own private copy.
+**[Set it up in Claude](setup.md):** attach one file and paste one prompt. You get your own private copy.
 
 ## More
 
-- **[Product doc](PRODUCT.md):** how the app behaves
+- **[Product doc](product.md):** how the app behaves
 
 ## See it
 
 ![Dayflow's calendar with sample data](screenshots/01-calendar.png)
 
-**[Try the demo](https://rachelrachel9.github.io/dayflow/)**, or quickly **[set it up in your own Claude account](SETUP.md)**.
+**[Try the demo](https://rachelrachel9.github.io/dayflow/)**, or quickly **[set it up in your own Claude account](setup.md)**.
 
 ## License
 
