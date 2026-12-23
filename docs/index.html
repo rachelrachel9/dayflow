@@ -332,7 +332,7 @@ body.nopanel #panel{display:none}
   const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const plus = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+n); return d; };
   /* the sample week is rebuilt each new day, so it always sits around today */
-  try { const t = ymd(plus(0)); if (localStorage.getItem('dayflow-demo-day') !== t) { localStorage.removeItem('dayflow-demo'); localStorage.setItem('dayflow-demo-day', t); } } catch (e) {}
+  try { const t = ymd(plus(0)) + '.2'; if (localStorage.getItem('dayflow-demo-day') !== t) { localStorage.removeItem('dayflow-demo'); localStorage.setItem('dayflow-demo-day', t); } } catch (e) {}
 
   const cat = s => /class|read|study|problem set|homework|exam/i.test(s) ? 'class' : /resume|apply|application|interview|email|work/i.test(s) ? 'career' : /gym|run|exercise|workout|walk/i.test(s) ? 'health' : /buy|grocer|book|call the|meeting|pick up|errand/i.test(s) ? 'meet' : 'personal';
   const json = o => ({text:JSON.stringify(o), modelApplied:'demo'});
@@ -1725,6 +1725,19 @@ function loadExamples() {
   const r1 = {id:'r'+uid(), text:'No work after 9pm', from:'21:00', until:'23:00', repeat:{kind:'weekdays'}, example:true};
   const r2 = {id:'r'+uid(), text:'Career work in the mornings', example:true};
   S.rules.push(r1, r2); saveTask({...ruleBlock(r1), example:true, from:ymd(addDays(today,-4))});
+  /* made-up AI usage for the past three weeks, so Review > AI usage has something to show */
+  S.usage = {};
+  for (let n = 0; n < 21; n++) {
+    const day = new Date(today); day.setDate(day.getDate() - n);
+    const d = {f:{}, m:{}};
+    const add = (feat, model, c, i, o) => { if (!c) return; for (const [g, k] of [[d.f, feat], [d.m, model]]) { const x = g[k] || (g[k] = {c:0, i:0, o:0}); x.c += c; x.i += c*i; x.o += c*o; } };
+    add('extract', 'Haiku', 1 + (n % 4 === 0 ? 1 : 0), 620, 410);
+    add('chat', 'Sonnet', n % 3, 1850, 260);
+    add('wrap', 'Haiku', n % 2 === 0 ? 1 : 0, 540, 140);
+    add('weekly', 'Haiku', day.getDay() === 1 ? 1 : 0, 1500, 330);
+    add('rule', 'Haiku', n % 9 === 2 ? 1 : 0, 280, 60);
+    S.usage[ymd(day)] = d;
+  }
   saveMeta(); log('Loaded the example workspace', 'me'); render();
 }
 function wipeAll() {
